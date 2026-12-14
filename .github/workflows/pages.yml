@@ -22,7 +22,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check the site files
         run: |
@@ -32,11 +32,11 @@ jobs:
           grep -q 'PhotoSorter.html' index.html || { echo "::error file=index.html::index.html should forward to PhotoSorter.html"; exit 1; }
           echo "PhotoSorter.html: $(wc -c < PhotoSorter.html) bytes"
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .
 
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
