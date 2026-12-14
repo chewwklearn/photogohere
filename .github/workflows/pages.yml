@@ -1,0 +1,42 @@
+# Publishes the site to GitHub Pages every time main changes.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you re-run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the site files
+        run: |
+          for f in index.html PhotoSorter.html; do
+            test -f "$f" || { echo "::error::$f is missing"; exit 1; }
+          done
+          grep -q 'PhotoSorter.html' index.html || { echo "::error file=index.html::index.html should forward to PhotoSorter.html"; exit 1; }
+          echo "PhotoSorter.html: $(wc -c < PhotoSorter.html) bytes"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

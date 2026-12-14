@@ -2,7 +2,7 @@
 
 Sort a folder of photos and videos into tidy folders, right in your browser. It's one HTML file with nothing to install, and your photos are never uploaded.
 
-**Use it online:** https://chewwklearn.github.io/photo-sorter/
+**Use it online:** https://chewwklearn.github.io/photogohere/
 **Or offline:** download [`PhotoSorter.html`](PhotoSorter.html) and open it in Chrome or Edge.
 
 ## How it works
